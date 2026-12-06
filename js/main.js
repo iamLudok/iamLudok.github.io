@@ -509,7 +509,7 @@ function withViewTransition(update) {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const hash = a.getAttribute('href').slice(1);
-    const valid = ['me', 'projects', 'challenges', 'experience', 'links'];
+    const valid = ['me', 'projects', 'challenges', 'experience', 'writing', 'links'];
     if (valid.includes(hash)) return; // let tab buttons handle these
     const el = document.getElementById(hash);
     if (!el) return;
@@ -523,7 +523,7 @@ function withViewTransition(update) {
   function handleHash() {
     const hash = globalThis.location.hash.replace('#', '');
     if (!hash) return;
-    const valid = ['me', 'projects', 'challenges', 'experience', 'links'];
+    const valid = ['me', 'projects', 'challenges', 'experience', 'writing', 'links'];
     if (valid.includes(hash)) activateTab(hash);
   }
   globalThis.addEventListener('hashchange', handleHash);
