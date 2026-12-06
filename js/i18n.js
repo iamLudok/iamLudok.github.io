@@ -66,6 +66,8 @@
       project_elkano_tagline: 'Financial stress score validated on 1,286 companies.',
       project_skai_tagline: 'An AI agent that turns how you feel into flights.',
       project_habewiki_tagline: 'Study wiki for the HABE C1 Basque exam, with an AI prompt that grades essays.',
+      project_hackmap_tagline: 'Every in-person hackathon in Spain, on one map.',
+      project_hackmap_desc: 'Website with the upcoming in-person hackathons in Spain, a map by region and rankings by streak of consecutive years, number of editions and seniority. The data lives in an open JSON file anyone can correct, and streaks are calculated automatically. No build step, no backend.',
       project_ludokkick_tagline: '1v1 arcade football where big-headed DJs play to the beat.',
       project_ludokkick_desc: '1v1 arcade football for Android where big-headed DJs play to the beat: hit on the kick drum for stronger shots, every goal is a drop. Rival ladder, badges, upgrades. Expo + Skia, music synthesized live, local-first.',
       project_ludokkick_tags: 'Expo, React Native, TypeScript, Skia, Web Audio, SQLite, Git',
@@ -117,6 +119,9 @@
       project_habewiki_story:        'I put this together while preparing the HABE C1 Basque exam, focused on the writing section. I passed.',
       project_habewiki_tags:         'Markdown, AI',
       project_habewiki_learned:      'technical writing, basque C1',
+      project_hackmap_story:         'Since I discovered hackathons I\'ve loved them, but I couldn\'t find one place where they were all listed. I wanted for hackathons what I already have for DJ event posters, so I built it.',
+      project_hackmap_tags:          'JavaScript, HTML, CSS, D3.js, TopoJSON, GitHub Pages, Git',
+      project_hackmap_learned:       'D3 and maps with TopoJSON, collecting and verifying data',
 
       project_hackspain_tags:        '36h',
       project_hackupc_tags:          '36h',
@@ -262,6 +267,8 @@
       project_elkano_tagline: 'Score de estrés financiero validado sobre 1.286 empresas.',
       project_skai_tagline: 'Un agente de IA que convierte cómo te sientes en vuelos.',
       project_habewiki_tagline: 'Wiki para preparar el HABE C1 de euskera, con un prompt de IA que corrige redacciones.',
+      project_hackmap_tagline: 'Todos los hackathones presenciales de España en un mapa.',
+      project_hackmap_desc: 'Web con los próximos hackathones presenciales de España, un mapa por comunidades autónomas y rankings por racha de años seguidos, número de ediciones y veteranía. Los datos están en un JSON abierto a correcciones y las rachas se calculan solas. Sin build ni backend.',
       project_ludokkick_tagline: 'Fútbol arcade 1 contra 1 donde DJs cabezones juegan al ritmo de la música.',
       project_ludokkick_desc: 'Fútbol arcade 1 contra 1 para Android donde DJs cabezones juegan al ritmo: golpea en el bombo para tirar más fuerte y cada gol es un drop. Escalera de rivales, insignias y mejoras. Expo + Skia, música sintetizada en directo, local-first.',
       project_downloader_tagline: 'Descarga playlists de Spotify y SoundCloud en MP3 o WAV etiquetados, sin claves de API.',
@@ -288,6 +295,9 @@
 
 
       project_habewiki_story:        'Lo monté mientras preparaba el examen HABE C1 de euskera, centrado en la parte escrita. Lo aprobé.',
+      project_hackmap_story:         'Desde que descubrí los hackathones me encantan, pero no encontraba un sitio donde estuvieran todos juntos. Quería para los hackathones lo mismo que ya tengo con los carteles de DJs, así que lo hice.',
+      project_hackmap_tags:          'JavaScript, HTML, CSS, D3.js, TopoJSON, GitHub Pages, Git',
+      project_hackmap_learned:       'D3 y mapas con TopoJSON, recopilar y verificar datos',
 
       project_with: 'con',
 
@@ -428,6 +438,8 @@
       project_elkano_tagline: '1.286 enpresatan balioztatutako estres finantzarioaren puntuazioa.',
       project_skai_tagline: 'Nola sentitzen zaren hegaldi bihurtzen duen AI agentea.',
       project_habewiki_tagline: 'HABE C1 euskara azterketa prestatzeko wikia, idazlanak zuzentzen dituen AI prompt batekin.',
+      project_hackmap_tagline: 'Espainiako hackathon presentzial guztiak mapa batean.',
+      project_hackmap_desc: 'Espainiako hurrengo hackathon presentzialak biltzen dituen weba, autonomia-erkidegoen araberako mapa batekin eta rankingekin: jarraian egindako urteen bolada, edizio kopurua eta antzinatasuna. Datuak edonork zuzen dezakeen JSON ireki batean daude, eta boladak automatikoki kalkulatzen dira. Build eta backend gabe.',
       project_ludokkick_tagline: '1 vs 1 arcade futbola, buru handiko DJak musikaren erritmoan jokatzen.',
       project_ludokkick_desc: 'Android-erako 1 vs 1 arcade futbola, buru handiko DJak erritmoan jokatzen: kolpatu bonboan jaurtiketa indartsuagoak egiteko, eta gol bakoitza drop bat da. Aurkarien eskailera, intsigniak eta hobekuntzak. Expo + Skia, zuzenean sintetizatutako musika, local-first.',
       project_ludokkick_tags: 'Expo, React Native, TypeScript, Skia, Web Audio, SQLite, Git',
@@ -478,6 +490,9 @@
       project_habewiki_story:        'HABE C1 euskara azterketa prestatzen ari nintzela osatu nuen, idazlan atalean zentratua. Gainditu nuen.',
       project_habewiki_tags:         'Markdown, AI',
       project_habewiki_learned:      'idazketa teknikoa, euskara C1',
+      project_hackmap_story:         'Hackathonak ezagutu nituenetik asko gustatzen zaizkit, baina ez nuen guztiak batera zeuden lekurik aurkitzen. DJen kartelekin dudana hackathonentzat ere nahi nuen, beraz egin nuen.',
+      project_hackmap_tags:          'JavaScript, HTML, CSS, D3.js, TopoJSON, GitHub Pages, Git',
+      project_hackmap_learned:       'D3 eta mapak TopoJSON-ekin, datuak bildu eta egiaztatu',
 
       project_hackspain_tags:        '36h',
       project_hackupc_tags:          '36h',
