@@ -53,7 +53,9 @@
       badge_ludokapps: '8 Android apps',
       oss_usageoverlay_desc:    'Contributor to usage-overlay, a floating click-through Windows overlay that tracks Claude, Codex, Cursor & OpenCode usage. Merged a large PR: configurable overlay, a Copilot section, a provider/threading refactor, bug fixes and UI polish.',
       oss_usageoverlay_linux_desc: 'Ported usage-overlay to Linux as a GNOME Shell extension: since Wayland has no click-through overlays, it lives in the top panel, with one glyph and percentage per tool. Adds Devin / Windsurf quota, Ollama Cloud usage and Claude token counts. Merged, and published on extensions.gnome.org.',
-      project_aibookmarks_desc: 'My selection of free or freemium AI tools. Tested and recommended.',
+      badge_privacy: 'Web + CLI · npm',
+      project_privacy_tagline: 'Protect your digital footprint, one concrete step at a time.',
+      project_privacy_desc: 'Privacy and security checklist with a direct link to every setting: stop AI companies from training on your data, lock down your accounts, give away less of yourself and use your GDPR rights. Three levels, a GDPR letter generator and a CLI on npm that AI agents can use. No cookies or tracking, works offline, in ES, EN and EU.',
       project_teknoa_desc:      'Community platform for electronic music in the Basque Country. One place for all events, venues, vinyl shops, radio stations and DJ collectives from the local scene.',
       project_skai_desc:        'AI travel companion that turns emotional intent into real, ranked flight options. Vibe-based matching across 11 dimensions, scored by compatibility, price, history, and novelty.',
       project_elkano_desc:      'Financial health platform for companies, built at HackSpain 2026 for Embat\'s challenge. Turns banking movements and invoice data into a 0-100 financial stress score, then offers a credit marketplace, continuous credit insurance and cash pooling on top of it.',
@@ -80,9 +82,13 @@
       private_note:   'This project is finished but kept private for now.',
 
 
-      project_aibookmarks_story:     'Everyone saves their go-to links in the browser bar, but the AI space moves too fast for that to work. There are hundreds of tools launching every week, most of them noise. I wanted a curated space where people could actually find something useful for what they need, tested and recommended by me. I\'m also increasingly adding tools focused on privacy and digital autonomy, which reflects where my own interests are heading.',
-      project_aibookmarks_tags:      'HTML, CSS, JS, Git',
-      project_aibookmarks_learned:   'trend tracking',
+      project_privacy_story:         'It started as AI Bookmarks, my list of free AI tools. The more I added, the more it leaned towards privacy, and I kept seeing the same thing: people want to protect themselves but don\'t know where the setting is. So I rewrote it from scratch as a checklist where every step is one concrete thing to do, with the menu path and a direct link. Then came the GDPR letters, because knowing your rights is useless if you don\'t know how to ask, and a CLI so Claude Code or Cursor can walk you through it.',
+
+
+      project_privacy_tags:          'JavaScript, HTML, CSS, Node.js, CLI, npm, PWA, Service Worker, GitHub Actions, Git',
+
+
+      project_privacy_learned:       'privacy by design, GDPR, CLIs for AI agents',
 
       project_teknoa_story:          'I noticed that almost every event poster in the Basque Country was being uploaded to Instagram, but each DJ to their own account. If you didn\'t follow the right people, you\'d simply miss the event. I created an Instagram page so that anyone into electronic music in the Basque Country could have one place to check what\'s on this weekend, no matter who\'s playing. Then I realised I wanted to do more, DJ profiles, venues, email alerts, maps. Instagram wasn\'t built for that, so I built the website.',
       project_teknoa_tags:           'JS, CSS, Git, Astro, TypeScript',
@@ -236,7 +242,9 @@
       badge_ludokapps: '8 apps Android',
       oss_usageoverlay_desc:    'Colaborador en usage-overlay, un overlay flotante para Windows que muestra el uso de Claude, Codex, Cursor y OpenCode. PR grande fusionado: overlay configurable, sección de Copilot, refactor de proveedores e hilos, corrección de bugs y mejoras de interfaz.',
       oss_usageoverlay_linux_desc: 'Port de usage-overlay a Linux como extensión de GNOME Shell: Wayland no permite overlays que dejen pasar los clics, así que vive en el panel superior, con un icono y un porcentaje por herramienta. Añade la cuota de Devin / Windsurf, el uso de Ollama Cloud y los tokens de Claude. Fusionado y publicado en extensions.gnome.org.',
-      project_aibookmarks_desc: 'Mi selección de herramientas de IA gratuitas o freemium. Probadas y recomendadas.',
+      badge_privacy: 'Web + CLI · npm',
+      project_privacy_tagline: 'Protege tu huella digital, paso a paso.',
+      project_privacy_desc: 'Checklist de privacidad y seguridad con el enlace directo a cada ajuste: que las empresas de IA no entrenen con tus datos, blindar tus cuentas, dar menos de ti y ejercer tus derechos RGPD. Tres niveles, generador de cartas RGPD y un CLI en npm que pueden usar los agentes de IA. Sin cookies ni rastreo, funciona sin conexión, en ES, EN y EU.',
       project_teknoa_desc:      'Plataforma comunitaria de música electrónica del País Vasco. Un único lugar para eventos, locales, tiendas de vinilos, radios y colectivos de DJs de la escena local.',
       project_skai_desc:        'Asistente de viaje con IA que convierte la intención emocional en opciones de vuelo reales y ordenadas. Compatibilidad de vibes en 11 dimensiones, puntuada por afinidad, precio, historial y novedad.',
       project_elkano_desc:      'Plataforma de salud financiera para empresas, construida en HackSpain 2026 para el reto de Embat. Convierte movimientos bancarios y facturas en una puntuación de estrés financiero de 0 a 100, y encima ofrece un marketplace de crédito, seguro de crédito continuo y cash pooling.',
@@ -259,7 +267,11 @@
       drawer_learned: 'Qué aprendí',
       private_note:   'Este proyecto está terminado pero de momento se mantiene privado.',
 
-      project_aibookmarks_story:     'Todo el mundo guarda sus enlaces favoritos en la barra del navegador, pero el mundo de la IA se mueve demasiado rápido para que eso funcione. Cada semana aparecen cientos de herramientas nuevas, la mayoría ruido. Quería un espacio curado donde la gente pudiera encontrar algo realmente útil para lo que necesita, probado y recomendado por mí. Además, cada vez añado más herramientas enfocadas en privacidad y autonomía digital, que es hacia donde van mis propios intereses.',
+      project_privacy_story:         'Empezó siendo AI Bookmarks, mi lista de herramientas de IA gratuitas. Cuanto más añadía, más tiraba hacia la privacidad, y siempre veía lo mismo: la gente quiere protegerse pero no sabe dónde está el ajuste. Así que lo rehice desde cero como una checklist donde cada paso es una cosa concreta, con la ruta del menú y el enlace directo. Luego llegaron las cartas RGPD, porque saber tus derechos no sirve de nada si no sabes cómo pedirlos, y un CLI para que Claude Code o Cursor te guíen paso a paso.',
+
+      project_privacy_tags:          'JavaScript, HTML, CSS, Node.js, CLI, npm, PWA, Service Worker, GitHub Actions, Git',
+
+      project_privacy_learned:       'privacidad desde el diseño, RGPD, CLIs para agentes de IA',
       project_teknoa_story:          'Me di cuenta de que casi todos los carteles de eventos del País Vasco se subían a Instagram, pero cada DJ al suyo. Si no seguías a las personas adecuadas, simplemente no te enterabas. Creé una cuenta de Instagram para que cualquiera al que le guste la electrónica en Euskal Herria tuviera un sitio donde ver qué hay este finde, independientemente de quién pinche. Luego quise hacer más cosas: perfiles de DJs, recintos, avisos al correo, mapas. Instagram se quedaba corto, así que creé la página web.',
       project_skai_story:            'En la HackUPC, cada sponsor presentó su reto. El de Skyscanner nos enganchó: "diseña una experiencia de viaje de nueva generación con IA que entienda de verdad la intención del viajero, reduzca la complejidad y ayude a tomar decisiones con confianza." Empezamos desde cero, un frontend en React inspirado en los propios colores de Skyscanner, con el buscador clásico, un chat, un mapa interactivo y tarjetas de destinos. A partir de ahí fuimos añadiendo complejidad: un backend agéntico con LangGraph, RAG sobre datos de destinos almacenados en ChromaDB, memoria a corto y largo plazo para personalizar la conversación, y compatibilidad de vibes en 11 dimensiones emocionales puntuada por afinidad, precio, historial y novedad. Los modelos de IA corrían sobre Azure AI Foundry, con FastAPI y MongoDB detrás. 36 horas, equipo de 3, desde cero.',
       project_elkano_story:          'En HackSpain, el reto de Embat era ayudar a las empresas a ver venir los problemas financieros en lugar de enterarse por un impago. Elkano puntúa el estrés financiero de cada empresa a partir de 105 variables construidas sobre movimientos bancarios e historial de facturas, 24 métricas base, análisis de tendencia y 9 señales de estrés, validado sobre un dataset de 1.286 empresas, 24 meses de datos bancarios y 900.000 facturas, con un coeficiente de Gini de 0,54 a un mes vista. Sobre esa puntuación montamos tres productos: un marketplace de crédito para que las empresas con caja presten a las que están en estrés, un seguro de crédito continuo sobre las facturas por cobrar con primas que se mueven con la puntuación, y cash pooling para que las filiales compartan liquidez del grupo antes de acudir a un banco. Equipo de cinco, trabajando desde la tarde del viernes hasta la mañana del domingo.',
@@ -389,7 +401,9 @@
       badge_ludokapps: '8 Android app',
       oss_usageoverlay_desc:    'usage-overlay proiektuko laguntzailea: Claude, Codex, Cursor eta OpenCode-ren erabilera erakusten duen Windows-eko overlay gainerakor bat. PR handi bat fusionatuta: overlay konfiguragarria, Copilot atala, hornitzaile eta harien refaktorizazioa, akatsen konponketak eta interfazearen hobekuntzak.',
       oss_usageoverlay_linux_desc: 'usage-overlay Linuxera eraman nuen GNOME Shell-eko luzapen gisa: Wayland-ek ez du klikak pasatzen uzten dituen overlay-rik onartzen, beraz goiko panelean bizi da, tresna bakoitzeko ikono eta ehuneko batekin. Devin / Windsurf kuota, Ollama Cloud-en erabilera eta Claude-ren tokenak gehitzen ditu. Fusionatuta eta extensions.gnome.org-en argitaratuta.',
-      project_aibookmarks_desc: 'Nire AI tresna dohaineko edo freemium aukeraketa. Probatu eta gomendatua.',
+      badge_privacy: 'Weba + CLI · npm',
+      project_privacy_tagline: 'Babestu zure aztarna digitala, urratsez urrats.',
+      project_privacy_desc: 'Pribatutasun eta segurtasun checklista, doikuntza bakoitzerako esteka zuzenarekin: IA enpresek zure datuekin entrenatu ez dezaten, zure kontuak babesteko, zutaz gutxiago emateko eta zure DBEO eskubideak erabiltzeko. Hiru maila, DBEO gutun sortzailea eta IA agenteek erabil dezaketen CLI bat npm-n. Cookie eta jarraipenik gabe, konexiorik gabe dabil, ES, EN eta EU hizkuntzetan.',
       project_teknoa_desc:      'Euskal Herriko musika elektronikoaren komunitate plataforma. Tokiko eszenako gertaera, local, binilo-denda, irrati-kate eta DJ kolektiboen leku bakarra.',
       project_skai_desc:        'Emozio-asmoari hegazkin aukera erreal eta ordenatuz bihurtzen dien AI bidaiari laguna. 11 dimentsiotako bibe bateragarritasuna, bateragarritasunaren, prezioaren, historiaren eta berritasunaren arabera puntuatua.',
       project_elkano_desc:      'Enpresentzako osasun finantzarioko plataforma, HackSpain 2026n Embat-en erronkarako eraikia. Banku-mugimenduak eta fakturak 0-100eko estres finantzario puntuazio bihurtzen ditu, eta horren gainean kreditu-merkatu bat, kreditu-aseguru jarraitua eta cash pooling eskaintzen ditu.',
@@ -416,9 +430,13 @@
       private_note:   'Proiektu hau bukatuta dago baina oraingoz pribatua da.',
 
 
-      project_aibookmarks_story:     'Denek gordetzen dituzte beren esteka gogokoenak nabigatzailearen barran, baina AI munduak horretarako azkarregi mugitzen da. Astero ehunka tresna berri agertzen dira, gehiena zarata. Probatu eta gomendatutako, benetan erabilgarria den zerbait aurkitu dezakeen espazio kuratu bat nahi nuen. Gainera, gero eta tresna gehiago gehitzen ari naiz pribatutasunean eta autonomia digitalean zentratuta, nire interesak norantz doazen islatuz.',
-      project_aibookmarks_tags:      'HTML, CSS, JS, Git',
-      project_aibookmarks_learned:   'joera jarraipena',
+      project_privacy_story:         'AI Bookmarks bezala hasi zen, IA tresna doakoen nire zerrenda. Zenbat eta gehiago gehitu, orduan eta gehiago jotzen zuen pribatutasunerantz, eta beti gauza bera ikusten nuen: jendeak babestu nahi du baina ez daki doikuntza non dagoen. Beraz, hutsetik berregin nuen checklist gisa: urrats bakoitza gauza zehatz bat da, menuaren bidearekin eta esteka zuzenarekin. Gero DBEO gutunak etorri ziren, zure eskubideak jakiteak ez baitu ezertarako balio nola eskatu ez badakizu, eta CLI bat, Claude Code edo Cursor-ek urratsez urrats gida zaitzaten.',
+
+
+      project_privacy_tags:          'JavaScript, HTML, CSS, Node.js, CLI, npm, PWA, Service Worker, GitHub Actions, Git',
+
+
+      project_privacy_learned:       'diseinutik pribatutasuna, DBEO, IA agenteentzako CLIak',
 
       project_teknoa_story:          'Konturatu nintzen Euskal Herriko ia kartela guztiak Instagramera igotzen zirela, baina DJ bakoitza bere kontura. Pertsona egokiak jarraitzen ez bazituen, gertaera galtzen zenuen. Instagram orrialde bat sortu nuen Euskal Herriko elektronika gogoko duen edonork aste honetan zer dagoen ikusteko leku bakarra izateko, inork jotzea axola gabe. Gero gehiago egin nahi nuela konturatu nintzen: DJ profileak, lokalak, mezu-alertak, mapak. Instagram ez zen nahikoa, eta webgunea eraiki nuen.',
       project_teknoa_tags:           'JS, CSS, Git, Astro, TypeScript',
