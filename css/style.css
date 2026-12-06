@@ -1701,12 +1701,17 @@ main { padding-top: var(--nav-h); }
 /* =============================================
    RESPONSIVE
    ============================================= */
-@media (max-width: 768px) {
-
-  .navbar { padding: 0 20px; }
+/* Six tabs need ~1000px in Basque (the longest labels), so the hamburger
+   menu kicks in before the rest of the tablet layout does. */
+@media (max-width: 1060px) {
   .navbar-tabs { display: none; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--bg-2); border-bottom: 1px solid var(--border); padding: 12px; gap: 4px; }
   .navbar-tabs.open { display: flex; }
   .menu-toggle { display: flex; }
+}
+
+@media (max-width: 768px) {
+
+  .navbar { padding: 0 20px; }
 
   .hero { flex-direction: column-reverse; gap: 28px; padding: 36px 0 40px; }
   .avatar-placeholder { width: 90px; height: 90px; }
