@@ -23,7 +23,7 @@ const GRAPH_DATA = {
       id: 'work-researcher-2',
       label: 'Researcher',
       org: 'ULMA + Mondragon Unibertsitatea',
-      period: '09/2025 - Present',
+      period: '09/2025 - 07/2026',
       skills: [
         'LLMs', 'RAG', 'VLMs', 'KG', 'MCP',
         'Short-term / Long-term Memory', 'Python', 'LangChain',
@@ -33,6 +33,13 @@ const GRAPH_DATA = {
         'Neo4j', 'PostgreSQL', 'Oracle', 'MongoDB',
         'Docker', 'Azure', 'VMs', 'Git', 'API'
       ]
+    },
+    {
+      id: 'work-researcher-3',
+      label: 'Researcher',
+      org: 'ULMA + Mondragon Unibertsitatea',
+      period: '10/2026 - Present',
+      skills: []
     }
   ],
   studies: [
@@ -59,7 +66,7 @@ const GRAPH_DATA = {
       id: 'study-y4',
       label: 'Year 4',
       org: 'Computer Engineering · MU',
-      period: '09/2025 - Present',
+      period: '09/2025 - 06/2026',
       skills: [
         'LLMs', 'RAG', 'VLMs', 'KG', 'MCP',
         'Short-term / Long-term Memory', 'Python', 'LangChain',
@@ -69,6 +76,13 @@ const GRAPH_DATA = {
         'Neo4j', 'PostgreSQL', 'Oracle', 'MongoDB',
         'Docker', 'Azure', 'VMs', 'Git', 'API', 'LaTeX'
       ]
+    },
+    {
+      id: 'study-master',
+      label: 'Master',
+      org: 'Applied AI · MU',
+      period: '09/2026 - Present',
+      skills: []
     }
   ]
 };
