@@ -986,6 +986,7 @@ main { padding-top: var(--nav-h); }
 #linkedin-card:hover  { border-color: rgba(10, 102, 194, 0.4); box-shadow: 0 0 20px rgba(10, 102, 194, 0.1); }
 #linkedin-card .social-icon { color: #0a66c2; }
 #github-card .social-icon   { color: var(--text); }
+#x-card .social-icon        { color: var(--text); }
 #email-card .social-icon    { color: var(--accent); }
 
 .social-info {
