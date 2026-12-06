@@ -1017,6 +1017,33 @@ main { padding-top: var(--nav-h); }
   transform: translate(2px, -2px);
 }
 
+/* Secondary links (Devpost, Medium): smaller and muted */
+.links-secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border);
+}
+.social-card--minor {
+  gap: 12px;
+  padding: 10px 14px;
+  background: transparent;
+}
+.social-card--minor .social-icon {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: var(--text-muted);
+}
+.social-card--minor .social-icon svg { width: 16px; height: 16px; }
+.social-card--minor .social-name { font-size: 0.82rem; color: var(--text-soft); }
+.social-card--minor .social-handle { display: none; }
+.social-card--minor .social-arrow { width: 14px; height: 14px; }
+.social-card--minor:hover .social-icon,
+.social-card--minor:hover .social-name { color: var(--text); }
+
 /* =============================================
    HERO LOCATION
    ============================================= */
