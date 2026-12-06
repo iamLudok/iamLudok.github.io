@@ -1433,11 +1433,3 @@ function withViewTransition(update) {
   if (handle) handle.textContent = address;
 })();
 
-
-// ---- PWA: register service worker (offline + installable) ----
-(function initServiceWorker() {
-  if (!('serviceWorker' in navigator)) return;
-  globalThis.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => { /* offline support unavailable */ });
-  });
-})();
