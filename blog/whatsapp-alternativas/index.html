@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp y sus alternativas: qué protege el cifrado y qué dice la letra pequeña · iamLudok</title>
+  <meta name="description" content="Comparo WhatsApp, Telegram, Signal, SimpleX, Session y Briar a partir de sus políticas, documentación técnica y limitaciones conocidas: cifrado, metadatos, copias, jurisdicción e IA." />
+  <meta name="author" content="Luken Iriondo Bilbao" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://iamludok.github.io/blog/whatsapp-alternativas/" />
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/img/icon-192.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article" />
+  <meta property="og:locale"      content="es_ES" />
+  <meta property="og:url"         content="https://iamludok.github.io/blog/whatsapp-alternativas/" />
+  <meta property="og:title"       content="WhatsApp y sus alternativas: qué protege el cifrado y qué dice la letra pequeña" />
+  <meta property="og:description" content="WhatsApp, Telegram, Signal, SimpleX, Session y Briar: qué protege cada una y qué aceptamos al usarlas." />
+  <meta property="og:image"       content="https://iamludok.github.io/img/blog/whatsapp-alternativas-og.jpg" />
+  <meta property="article:published_time" content="2026-10-18" />
+  <meta property="article:author" content="Luken Iriondo Bilbao" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:site"        content="@iamLudok" />
+  <meta name="twitter:creator"     content="@iamLudok" />
+  <meta name="twitter:title"       content="WhatsApp y sus alternativas: qué protege el cifrado y qué dice la letra pequeña" />
+  <meta name="twitter:description" content="WhatsApp, Telegram, Signal, SimpleX, Session y Briar: qué protege cada una y qué aceptamos al usarlas." />
+  <meta name="twitter:image"       content="https://iamludok.github.io/img/blog/whatsapp-alternativas-og.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "WhatsApp y sus alternativas: qué protege el cifrado y qué dice la letra pequeña",
+    "inLanguage": "es",
+    "datePublished": "2026-10-18",
+    "image": "https://iamludok.github.io/img/blog/whatsapp-alternativas-og.jpg",
+    "url": "https://iamludok.github.io/blog/whatsapp-alternativas/",
+    "author": {
+      "@type": "Person",
+      "name": "Luken Iriondo Bilbao",
+      "alternateName": "iamLudok",
+      "url": "https://iamludok.github.io/"
+    },
+    "sameAs": "https://medium.com/@iamLudok/whatsapp-y-sus-alternativas-qu%C3%A9-protege-el-cifrado-y-qu%C3%A9-dice-la-letra-peque%C3%B1a-a765fd22eea8"
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="post-page">
+<a href="#post" class="skip-link">Saltar al contenido</a>
+
+  <header class="navbar">
+    <a class="navbar-brand" href="/" aria-label="Volver a la página principal">
+      <span class="brand-prompt">~</span>
+      <span class="brand-name">iamLudok</span>
+    </a>
+    <a class="post-back" href="/#writing">cd ../artículos</a>
+  </header>
+
+  <main>
+    <article id="post" class="post">
+      <header class="post-header">
+        <p class="post-path"><span class="accent">//</span> privacidad · mensajería</p>
+        <h1 class="post-title">WhatsApp y sus alternativas: qué protege el cifrado y qué dice la letra pequeña</h1>
+        <p class="post-meta">
+          <span>Luken Iriondo Bilbao</span>
+          <span class="post-meta-sep">·</span>
+          <time datetime="2026-10-18">18 oct 2026</time>
+          <span class="post-meta-sep">·</span>
+          <span>21 min de lectura</span>
+        </p>
+      </header>
+
+      <div class="post-body">
+        <p class="post-lead">Casi todo el mundo usa WhatsApp. Y casi nadie ha leído su política de privacidad.</p>
+
+        <figure class="post-figure post-figure--light">
+          <img src="/img/blog/whatsapp-alternativas.webp" width="720" height="509"
+               alt="Logo de WhatsApp en el centro rodeado de los de Telegram, Signal, SimpleX, Session y Briar" />
+        </figure>
+
+        <p>Pero entender qué protege una aplicación de mensajería no consiste solo en comprobar si está cifrada. También importa qué información recopila, cómo funcionan las copias de seguridad, quién controla la infraestructura y qué ocurre cuando compartimos una conversación con una empresa o una herramienta de inteligencia artificial.</p>
+        <p>En este artículo comparo WhatsApp, Telegram, Signal, SimpleX, Session y Briar a partir de sus políticas, documentación técnica y limitaciones conocidas. No para encontrar una aplicación perfecta, sino para entender qué ofrece cada una y qué estamos aceptando al usarla.</p>
+        <p>Elegir una aplicación también depende de quién te preocupa: la empresa que presta el servicio, alguien que intenta robar tu cuenta, una autoridad que solicita datos o una persona con acceso físico a tu teléfono. Cada escenario exige protecciones diferentes. A esa combinación de riesgos, adversarios y necesidades se la suele llamar <strong>modelo de amenaza</strong>.</p>
+        <p class="post-note">Las funciones y políticas pueden cambiar; algunas también dependen del país.</p>
+
+        <h2>1. WhatsApp sí cifra tus conversaciones. Eso no significa que todo sea privado</h2>
+        <p>Empecemos desmontando un mito: los mensajes y las llamadas personales de WhatsApp están cifrados de extremo a extremo. Su sistema se basa en el Signal Protocol, también utilizado por Signal.</p>
+        <p>Eso significa que el contenido se cifra antes de salir de los dispositivos y que WhatsApp no dispone de las claves necesarias para leer las conversaciones personales durante su entrega.</p>
+        <p>Compartir una base criptográfica no convierte, sin embargo, a WhatsApp y Signal en productos idénticos. Sus implementaciones, funciones, políticas de conservación de datos y protecciones de metadatos son diferentes.</p>
+        <p>Otra diferencia es la transparencia del software: WhatsApp no publica el código completo de sus aplicaciones, mientras que Signal sí lo hace. Esto limita la revisión pública de su implementación y obliga a depositar más confianza en el proveedor. No impide todo análisis independiente: existen estudios del comportamiento de las aplicaciones, como este trabajo sobre WhatsApp Web y Signal Desktop. Pero analizar determinados componentes o ejecuciones no equivale a disponer del código fuente completo para examinarlo.</p>
+
+        <h3>1.1. Los metadatos también importan</h3>
+        <p>Los metadatos son información que rodea una comunicación: identificadores, momentos de conexión, datos del dispositivo o información necesaria para entregar un mensaje.</p>
+        <p>La política de privacidad europea de WhatsApp declara que recopila, entre otros datos:</p>
+        <ul>
+          <li>Número de teléfono e información de perfil.</li>
+          <li>Información de contactos cuando utilizas la función de carga de contactos.</li>
+          <li>Información sobre grupos y comunidades.</li>
+          <li>Datos de uso y actividad.</li>
+          <li>Modelo del dispositivo, sistema operativo, batería e intensidad de señal.</li>
+          <li>Operador, dirección IP y ubicación general estimada.</li>
+        </ul>
+        <p>Esto no significa que esos datos viajen sin cifrar por internet. Pueden estar protegidos durante su transmisión y seguir siendo accesibles para el proveedor. El cifrado de transporte y el cifrado de extremo a extremo resuelven problemas distintos.</p>
+        <p>Tampoco conviene confundir tres cosas: lo que un servicio puede observar técnicamente, lo que conserva y lo que utiliza para una finalidad concreta.</p>
+        <p>Aunque WhatsApp no pueda leer el contenido de tus conversaciones personales, declara recopilar información sobre tu cuenta, dispositivo y uso del servicio. Esa información también puede revelar aspectos relevantes de tu actividad.</p>
+        <p>Esa información también puede ser objeto de requerimientos legales. La guía de WhatsApp para autoridades contempla entregar, según el procedimiento aplicable y los datos disponibles, información como la fecha de alta, la última conexión, direcciones IP y otros registros de cuenta. No equivale a entregar el contenido descifrado de las conversaciones personales, pero muestra por qué la privacidad no termina en el cifrado de los mensajes.</p>
+
+        <h3>1.2. Compartir infraestructura con Meta no significa que todos los datos se utilicen para anuncios</h3>
+        <p>WhatsApp forma parte de Meta y utiliza infraestructura y servicios de otras empresas del grupo. También ofrece funciones opcionales que conectan WhatsApp con Facebook e Instagram.</p>
+        <p>Pero afirmar que “todo lo que WhatsApp sabe se utiliza para publicidad” va más allá de lo que permiten concluir sus políticas.</p>
+        <p>Por ejemplo, la política europea del Centro de cuentas contempla compartir determinados datos para experiencias personalizadas, incluidos anuncios. Al mismo tiempo, excluye expresamente de ese intercambio los mensajes y llamadas personales, los contactos y datos como con quién te comunicas, cuándo envías mensajes o cuánto duran las llamadas.</p>
+        <p>Eso no elimina las preguntas legítimas sobre la recopilación de datos o los incentivos comerciales de Meta. Significa que hay que formularlas con precisión: recopilar un dato, procesarlo para prestar un servicio y utilizarlo para publicidad no son lo mismo.</p>
+
+        <h3>1.3. Las copias, las empresas y los reportes cambian quién puede acceder al contenido</h3>
+        <p>El cifrado de una conversación no protege automáticamente todas las copias que puedan hacerse de ella.</p>
+        <ul>
+          <li><strong>Copias de seguridad.</strong> Si guardas tu historial en Google Drive o iCloud, comprueba si has activado el cifrado de extremo a extremo de las copias. Sin esa protección, no debes asumir que el backup ofrece las mismas garantías que el chat. Las opciones de protección de la cuenta y del proveedor de almacenamiento también importan.</li>
+          <li><strong>Conversaciones con empresas.</strong> La empresa con la que hablas es destinataria de tus mensajes. Puede conservarlos o procesarlos mediante proveedores de atención al cliente y otras herramientas. El cifrado no impide que el destinatario utilice lo que recibe.</li>
+          <li><strong>Reportes.</strong> Al reportar un contacto o grupo, WhatsApp puede recibir mensajes recientes para revisarlos. No supone romper el cifrado: uno de los participantes entrega una copia al servicio.</li>
+        </ul>
+        <p>La regla general es sencilla: el cifrado protege la comunicación, pero no controla todo lo que hace el destinatario después de recibirla.</p>
+
+        <h2>2. Qué nos dicen las sanciones, y qué no</h2>
+        <p>Hay antecedentes regulatorios relevantes, pero conviene explicar exactamente qué demuestran.</p>
+        <p>En 2021, la autoridad irlandesa de protección de datos, la DPC, impuso a WhatsApp una multa de 225 millones de euros por incumplimientos de transparencia, incluidos los relacionados con el tratamiento de información entre WhatsApp y otras empresas del grupo. La controversia judicial continuó: el 10 de febrero de 2026, el Tribunal de Justicia de la UE declaró admisible el recurso de WhatsApp contra la decisión vinculante del Comité Europeo de Protección de Datos que precedió a la sanción. Devolvió el asunto al Tribunal General para examinar el fondo; esa sentencia no anuló por sí misma la multa. Fuente: comunicado oficial del TJUE.</p>
+        <p>En India, la autoridad de competencia impuso en 2024 una multa y una prohibición de compartir datos con fines publicitarios durante cinco años. Sin embargo, en noviembre de 2025 el tribunal de apelación anuló esa prohibición y mantuvo la multa.</p>
+        <p>El procedimiento continuó ante el Tribunal Supremo de India. En febrero de 2026, Meta y WhatsApp se comprometieron a cumplir las instrucciones sobre privacidad y consentimiento y dejaron de solicitar su suspensión, sin que ello resolviera el fondo de los recursos. Fuente: crónica judicial de Verdictum.</p>
+        <p>Son antecedentes sobre transparencia, tratamiento de datos y competencia. No son pruebas de que WhatsApp pueda descifrar las conversaciones personales.</p>
+
+        <h2>3. ¿Y el “Chat Control” europeo?</h2>
+        <p>Bajo esa etiqueta suelen mezclarse dos iniciativas diferentes.</p>
+        <p>Por un lado está el régimen temporal que permite a determinados proveedores detectar voluntariamente material de abuso sexual infantil. Según la cobertura de Euronews de julio de 2026, los Estados miembros aprobaron su restablecimiento hasta abril de 2028, manteniendo la exclusión de las comunicaciones cifradas de extremo a extremo.</p>
+        <p>Por otro está la propuesta de regulación permanente, conocida habitualmente como Chat Control 2.0 o CSAR. El 30 de septiembre de 2026, el Parlamento Europeo informó de un acuerdo sobre las funciones del futuro centro europeo contra el abuso sexual infantil, pero confirmó que las negociaciones sobre el resto del reglamento continuaban. Fuente: Parlamento Europeo.</p>
+        <p>El régimen temporal permite determinadas actividades voluntarias; no impone un escaneo general de todos los mensajes. El acuerdo parcial sobre la propuesta permanente tampoco equivale a su aprobación definitiva.</p>
+        <p>Una de las controversias de este debate es el escaneo en el dispositivo, que consiste en analizar contenido antes de cifrarlo o después de descifrarlo. El cifrado de la transmisión puede seguir funcionando y, aun así, existir una inspección del contenido en uno de los extremos. Por eso no basta con preguntar si una medida «rompe el cifrado»: también importa si introduce otra vía para examinar o comunicar lo que escribimos.</p>
+
+        <h2>4. Las alternativas: qué ofrece cada una</h2>
+        <p>No basta con comparar aplicaciones por su nombre. Dentro de una misma plataforma, los chats privados, los canales públicos, las comunidades y las llamadas pueden ofrecer garantías diferentes.</p>
+
+        <div class="post-table-wrap" tabindex="0" role="region" aria-label="Comparativa de aplicaciones">
+          <table class="post-table">
+            <thead>
+              <tr>
+                <th scope="col">Aplicación</th>
+                <th scope="col">E2EE</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">Código abierto</th>
+                <th scope="col">Fortaleza principal</th>
+                <th scope="col">Qué tener en cuenta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">WhatsApp</th>
+                <td>Sí</td><td>Sí</td><td>No</td>
+                <td>Todo el mundo la usa; E2EE por defecto en chats personales</td>
+                <td>Recopila datos de uso y dispositivo. Revisa el cifrado de tus copias</td>
+              </tr>
+              <tr>
+                <th scope="row">Telegram</th>
+                <td>No por defecto</td><td>Sí</td><td>Solo clientes</td>
+                <td>Canales, bots y facilidad de uso</td>
+                <td>Chats ordinarios sin E2EE. Para mensajes E2EE: Chats Secretos individuales</td>
+              </tr>
+              <tr>
+                <th scope="row">Signal</th>
+                <td>Sí</td><td>Opcional en Android</td><td>Sí</td>
+                <td>Minimización de datos y facilidad de uso</td>
+                <td>Servicio centralizado, sujeto a la ley de EE. UU.</td>
+              </tr>
+              <tr>
+                <th scope="row">SimpleX</th>
+                <td>Sí</td><td>No</td><td>Sí</td>
+                <td>Sin identificador global de usuario</td>
+                <td>Contactos por enlace o QR; ecosistema más pequeño</td>
+              </tr>
+              <tr>
+                <th scope="row">Session</th>
+                <td>Sí</td><td>No</td><td>Sí</td>
+                <td>Enrutamiento cebolla para los mensajes privados</td>
+                <td>Sin secreto hacia delante (previsto en v2). Comunidades sin E2EE. Llamadas P2P: exponen IP</td>
+              </tr>
+              <tr>
+                <th scope="row">Briar</th>
+                <td>Sí</td><td>No</td><td>Sí</td>
+                <td>Conexión directa por Tor, Bluetooth o Wi-Fi</td>
+                <td>Solo Android en móvil; proyecto en modo mantenimiento</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.1. Telegram: muchas funciones, pero sin cifrado de extremo a extremo en los chats habituales</h3>
+        <p>Telegram es una alternativa popular por sus canales, bots, grupos numerosos y sincronización entre dispositivos. Pero hay una diferencia fundamental respecto a WhatsApp y Signal: los chats ordinarios de Telegram no están cifrados de extremo a extremo.</p>
+
+        <h4>Qué protege su cifrado y dónde termina</h4>
+        <p>Telegram utiliza MTProto, un protocolo propio cuya especificación está publicada. En los chats en la nube (conversaciones normales, grupos y canales) funciona con cifrado entre cliente y servidor.</p>
+        <p>Esto significa que la protección criptográfica de esa conexión termina en la infraestructura de Telegram, no exclusivamente en el dispositivo del destinatario. El servicio puede procesar el contenido y volver a cifrarlo para entregarlo. No existe la barrera criptográfica que, en un chat E2EE, impide al proveedor descifrar los mensajes.</p>
+        <p>Telegram explica en su política de privacidad que almacena los chats en la nube cifrados y distribuye las claves entre centros de datos de distintas jurisdicciones. Son medidas de protección, pero no equivalen a que únicamente los participantes posean las claves.</p>
+        <p>La diferencia importa ante un acceso indebido a la infraestructura o una exigencia legal. En los chats ordinarios, la protección frente al acceso del proveedor depende de sus controles técnicos, organizativos y legales, no de un cifrado de extremo a extremo que le impida leer el contenido.</p>
+        <p>Los Chats Secretos sí añaden cifrado de extremo a extremo, pero tienen limitaciones:</p>
+        <ul>
+          <li>Hay que iniciar expresamente una conversación de ese tipo.</li>
+          <li>Son individuales: no existe una modalidad equivalente para los grupos.</li>
+          <li>Están vinculados a los dispositivos donde se crean.</li>
+          <li>No se sincronizan como el historial de los chats en la nube.</li>
+        </ul>
+
+        <h4>Su cooperación con las autoridades también ha cambiado</h4>
+        <p>En septiembre de 2024, tras la detención de Pavel Durov en Francia, Telegram modificó su política sobre requerimientos judiciales. El apartado 8.3 contempla entregar direcciones IP y números de teléfono cuando recibe una orden válida en los supuestos que describe.</p>
+        <p>Los informes de transparencia reflejaron un aumento importante. Según los datos recogidos por Tom’s Guide, Telegram atendió 14 solicitudes estadounidenses entre enero y septiembre de 2024 y 886 en el último trimestre: 900 en el conjunto del año.</p>
+        <p>Aquí conviene distinguir dos cosas: esas cifras corresponden a entregas de direcciones IP o números de teléfono, no demuestran entregas del contenido de las conversaciones. La capacidad técnica de acceder a chats en la nube y la información efectivamente entregada son cuestiones diferentes.</p>
+        <p class="post-conclusion"><strong>Mi conclusión:</strong> Telegram tiene mucho sentido para canales, comunidades y automatización. Pero no es una mejora automática de privacidad por el mero hecho de no pertenecer a Meta. Pasar de un chat personal de WhatsApp a un chat ordinario de Telegram reduce la protección del contenido frente al proveedor. Para conversaciones individuales sensibles, sus Chats Secretos ofrecen una protección que el modo habitual no proporciona.</p>
+
+        <h3>4.2. Signal: privacidad por diseño, sin publicidad y con menos dependencia del teléfono</h3>
+        <p>Signal es una de las opciones más equilibradas para quien quiere mejorar su privacidad sin adoptar una forma de comunicación completamente diferente.</p>
+        <p>Su origen también ayuda a entender el proyecto. En 2018, Moxie Marlinspike y Brian Acton crearon Signal Foundation, una organización estadounidense sin ánimo de lucro. Acton, cofundador de WhatsApp, había dejado Facebook y aportó la financiación inicial de 50 millones de dólares, según el anuncio de la fundación.</p>
+        <p>Signal no tiene un modelo publicitario. Su estructura no elimina todas las dificultades económicas ni garantiza por sí sola la seguridad, pero evita que la financiación dependa de construir perfiles para anunciantes.</p>
+
+        <h4>No protege solo el contenido</h4>
+        <p>Signal cifra de extremo a extremo mensajes, archivos, llamadas y conversaciones grupales. Publica el código de sus clientes y servidor, así como las especificaciones de sus protocolos, lo que permite examinarlos de manera independiente.</p>
+        <p>También intenta reducir la información que necesita conocer el servicio:</p>
+        <ul>
+          <li>Sealed Sender limita la información sobre el remitente disponible durante la entrega.</li>
+          <li>Los mecanismos de descubrimiento de contactos buscan evitar que el servicio reciba una agenda legible.</li>
+          <li>El sistema de grupos está diseñado para ocultar al servicio información como su composición y atributos.</li>
+          <li>Sus copias de seguridad remotas son opcionales y están cifradas de extremo a extremo, con modalidades gratuita y de pago. Además, el 28 de septiembre de 2026 Signal anunció copias locales con un formato común y la posibilidad de crear y restaurar copias entre Android, iOS y escritorio. Fuente: blog oficial de Signal.</li>
+        </ul>
+        <p>Además, el protocolo sigue evolucionando. Signal ha incorporado mecanismos de resistencia poscuántica, como PQXDH y posteriormente SPQR. Por eso, que WhatsApp también utilice el Signal Protocol no permite dar por hecho que ambas aplicaciones desplieguen exactamente las mismas versiones y protecciones en cada momento.</p>
+
+        <h4>El registro sin teléfono ya no es solo una intención</h4>
+        <p>Los nombres de usuario permitieron iniciar conversaciones sin compartir el número con otras personas, pero no eliminaron el requisito del registro tradicional.</p>
+        <p>Durante 2026 aparecieron indicios de que eso iba a cambiar. El CTO de Signal, Ehren Kret, explicó en la conferencia FUTO “Don’t Be Evil” que el principal obstáculo era prevenir el abuso: quitar el teléfono también elimina una barrera para crear cuentas masivamente. Privacy Guides recogió esas declaraciones y los cambios en el código.</p>
+        <p>El 16 de septiembre de 2026, un desarrollador anunció en el foro de la comunidad de Signal el registro sin teléfono en la beta de Android 8.28.</p>
+        <p>Según la actualización de AboutSignal del 17 de octubre, el registro sin teléfono ya está disponible para nuevos usuarios de Android con la versión 8.31.2, aunque la función conserva la etiqueta beta. Su llegada a iOS sigue anunciándose como próxima. Fuente: AboutSignal.</p>
+        <p>Esta opción, conocida como Signal Login, se presentó con las siguientes condiciones:</p>
+        <ul>
+          <li>Un pago único de alrededor de tres dólares, variable por país, como barrera contra el spam.</li>
+          <li>Un identificador de cuenta y una clave de recuperación que debes conservar.</li>
+          <li>Un sistema de pago diseñado, según Signal, para no vincular directamente la compra con la cuenta.</li>
+          <li>El pago inicial se realizaba mediante compras integradas de Google Play y requería sus servicios.</li>
+          <li>En ese lanzamiento, solo permitía crear cuentas nuevas: no ofrecía la posibilidad de quitar el teléfono de una cuenta existente.</li>
+        </ul>
+        <p>El registro tradicional con teléfono sigue siendo gratuito. Esta opción no convierte a Signal en una aplicación de pago: ofrece una vía alternativa de registro. Su disponibilidad y sus condiciones pueden variar según la plataforma y la versión.</p>
+
+        <h4>La limitación: minimizar metadatos no equivale a desaparecer</h4>
+        <p>Sealed Sender no vuelve invisible toda la comunicación. El servicio necesita conocer dónde entregar un mensaje, y los tiempos, conexiones y patrones de recepción pueden permitir inferencias.</p>
+        <p>Un trabajo académico publicado en 2023 estudió cómo extender ataques de análisis de tráfico a conversaciones grupales protegidas con Sealed Sender. No demostró que se pudiera descifrar el contenido: mostró que proteger el mensaje y ocultar las relaciones entre participantes son problemas distintos.</p>
+        <p>Es una limitación documentada, no una razón para descartar la aplicación. Pero sí impide afirmar que Signal “no puede saber nada” o que garantiza anonimato frente a cualquier adversario.</p>
+        <p>La minimización también tiene ejemplos prácticos. Signal publica solicitudes judiciales y sus respuestas. En un caso publicado en marzo de 2026, una citación pedía las fechas de creación y última conexión de cuentas asociadas a 37 números: siete cuentas no existían, para 24 no había información correspondiente al periodo solicitado y para seis se proporcionaron esos datos. El interés del caso está en lo limitada que era la información disponible, no solo en cuántas cuentas recibieron respuesta.</p>
+        <p class="post-conclusion"><strong>Mi conclusión:</strong> Signal sigue siendo una recomendación especialmente razonable para la mayoría: combina facilidad de uso, protección del contenido y minimización de datos. El registro sin teléfono amplía sus posibilidades, aunque todavía hay que distinguir entre versiones estables, funciones beta y plataformas.</p>
+
+        <h3>4.3. SimpleX: conversaciones sin un identificador global de usuario</h3>
+        <p>SimpleX Chat plantea una diferencia arquitectónica interesante: no asigna un identificador global a cada usuario, ni teléfono, ni correo, ni siquiera un número aleatorio permanente utilizado en todas sus conversaciones.</p>
+        <p>Eso lo distingue de aplicaciones que prescinden del teléfono, pero mantienen una identidad seudónima común.</p>
+
+        <h4>Cómo funciona sin una cuenta central</h4>
+        <p>Para intercambiar mensajes, SimpleX utiliza colas unidireccionales con identificadores independientes. Los identificadores necesarios para una conexión no constituyen una identidad universal que deba aparecer en todas tus relaciones.</p>
+        <p>La finalidad es dificultar que los operadores de la infraestructura unan tus conversaciones para construir un mapa de contactos.</p>
+        <p>SimpleX también permite elegir los operadores de sus servidores de retransmisión o utilizar servidores propios, manteniendo la comunicación con personas que emplean otros. Además, desde la versión 6.0 utiliza por defecto enrutamiento privado de mensajes para proteger la IP del remitente frente al servidor de destino. Estas medidas reducen la información expuesta a cada operador, aunque no eliminan todas las posibilidades de correlación. Fuente: documentación del proyecto.</p>
+        <p>Pero hay un matiz esencial: no tener un identificador global no significa que no exista ninguna señal correlacionable. Direcciones IP, horarios, conexiones o patrones de tráfico pueden revelar relaciones bajo determinados escenarios.</p>
+        <p>La propia documentación del proyecto reconoce esos límites. De hecho, su revisión de seguridad de 2024 aborda ataques de correlación mediante observación del tráfico o introducción de retrasos.</p>
+
+        <h4>Auditorías, financiación y transparencia</h4>
+        <p>SimpleX es de código abierto y cuenta con aplicaciones para Android, iOS, Windows, macOS y Linux, además de un cliente de terminal.</p>
+        <p>Trail of Bits realizó una evaluación de la biblioteca responsable de criptografía y comunicaciones en 2022, y una revisión del diseño de los protocolos en 2024. Son revisiones externas relevantes, con un alcance y una fecha concretos, no una certificación permanente de toda la aplicación.</p>
+        <p>En cuanto a su financiación, el proyecto anunció en 2024 una ronda de 1,3 millones de dólares liderada por Jack Dorsey, con participación de Asymmetric Capital Partners. Su financiación incluye, por tanto, inversión privada, a diferencia del modelo de donaciones de Signal.</p>
+        <p>SimpleX Chat Ltd está registrada en Reino Unido. Su informe de transparencia declara que recibió doce solicitudes de autoridades en 2025 y que no identificó ni entregó información que respondiera a ellas. Es un dato útil sobre esos casos, no una garantía de que ningún operador pueda observar información en ninguna circunstancia.</p>
+
+        <h4>La contrapartida práctica</h4>
+        <p>Para iniciar una conexión puedes compartir un enlace o un código QR. También existen direcciones reutilizables para recibir solicitudes, por lo que no todo contacto requiere una invitación de un solo uso.</p>
+        <p>Aun así, el proceso es distinto al de buscar a alguien por teléfono. El repaso de Help Net Security explica estas opciones y la verificación de contactos.</p>
+        <p class="post-conclusion"><strong>Mi conclusión:</strong> SimpleX merece atención si quieres evitar un identificador global y reducir la vinculación entre conversaciones.</p>
+
+        <h3>4.4. Session: identidad seudónima y enrutamiento cebolla, con diferencias importantes entre funciones</h3>
+        <p>Session permite crear una cuenta sin teléfono ni correo electrónico. En su lugar, genera un identificador de 66 caracteres que puedes compartir para recibir mensajes.</p>
+        <p>Ese identificador es seudónimo: no tiene por qué estar asociado a tu identidad civil, pero puede convertirse en una identidad reconocible si lo publicas o reutilizas en distintos contextos.</p>
+
+        <h4>Qué son las “onion requests”</h4>
+        <p>Los mensajes utilizan una red descentralizada y un mecanismo de solicitudes cebolla, similar en su planteamiento a Tor, aunque no es la misma red ni tiene exactamente las mismas propiedades.</p>
+        <p>La comunicación atraviesa varios nodos y capas de cifrado. El diseño busca que un nodo individual no conozca simultáneamente el origen y el destino final de la solicitud.</p>
+        <p>Esto reduce la exposición directa de tu conexión frente a la infraestructura que almacena o entrega mensajes. No equivale, sin embargo, a anonimato garantizado frente a observadores capaces de correlacionar tráfico o controlar varias partes de la red.</p>
+        <p>Session es de código abierto y está respaldada por Session Technology Foundation, con sede en Suiza. Sus clientes de Android, iOS y escritorio fueron examinados en una auditoría de Quarkslab publicada en 2021. Quarkslab indicó que los hallazgos importantes se corrigieron durante el proceso.</p>
+
+        <h4>Las limitaciones no son solo de comodidad</h4>
+        <p>Las FAQ oficiales explican varias diferencias que conviene conocer:</p>
+        <ul>
+          <li><strong>Las llamadas de voz y vídeo siguen en beta.</strong> Están cifradas de extremo a extremo, pero utilizan conexiones P2P, no el enrutamiento cebolla de los mensajes. La IP se comparte con el interlocutor y con infraestructura STUN/TURN.</li>
+          <li><strong>Las comunidades no tienen E2EE.</strong> Sus servidores almacenan el historial y la protección es de transporte, a diferencia de los mensajes privados y grupos.</li>
+          <li><strong>El protocolo utilizado actualmente de forma general todavía carece de secreto hacia delante</strong>, según las FAQ oficiales. Sin esta protección, un atacante que hubiera capturado mensajes cifrados podría descifrarlos si después obtiene la clave privada correspondiente. Session está incorporando esta propiedad con Protocol v2: su actualización del 13 de octubre explica que ya está implementada en la biblioteca criptográfica para mensajes individuales, pero siguen pendientes partes de la integración y la migración. Esto no equivale a que esté activa en todas las conversaciones de la aplicación. Fuente: actualización de Session Protocol v2.</li>
+          <li><strong>Recuperar la cuenta no equivale a recuperar todo el historial.</strong> Las FAQ describen la recuperación de mensajes recientes de los últimos catorce días, no una copia histórica ilimitada como la de un chat en la nube.</li>
+          <li><strong>El enrutamiento mediante varios nodos puede añadir latencia.</strong> Las notificaciones rápidas también introducen dependencias de Apple o Google y cierta exposición adicional de datos técnicos.</li>
+        </ul>
+        <p class="post-conclusion"><strong>Mi conclusión:</strong> Session es una opción relevante para quien no quiere registrar un teléfono y valora la protección de red de sus mensajes. Pero su arquitectura no permite concluir que todas sus funciones sean más privadas que las de cualquier alternativa. Conviene evaluar por separado mensajes, llamadas, comunidades y recuperación de datos.</p>
+
+        <h3>4.5. Briar: comunicación para escenarios de censura, cortes y vigilancia</h3>
+        <p>Briar parte de otra necesidad: mantener comunicaciones privadas sin depender de un servidor central que pueda bloquearse, caer o convertirse en un punto de vigilancia.</p>
+        <p>Está orientada a situaciones como activismo, periodismo en entornos de riesgo y restricciones de conectividad.</p>
+
+        <h4>Cómo se comunica cuando cambia la conectividad</h4>
+        <p>Cuando hay internet, Briar puede establecer conexiones entre dispositivos a través de Tor. Cuando no lo hay, la aplicación de Android puede sincronizar información mediante Bluetooth o Wi-Fi.</p>
+        <p>La distinción es importante: sin internet, necesita proximidad o conectividad local. No convierte un teléfono en un sistema capaz de comunicarse a cualquier distancia sin infraestructura.</p>
+        <p>Briar es de código abierto. Cure53 realizó una auditoría de su aplicación Android y sus protocolos en 2017. El proyecto informó de que los problemas identificados se habían corregido para la versión publicada.</p>
+
+        <h4>No siempre tienen que estar conectados los dos teléfonos a la vez</h4>
+        <p>En una comunicación directa, los dispositivos necesitan coincidir con una conexión disponible para intercambiar los mensajes. Eso introduce dificultades que las aplicaciones con servidores de almacenamiento suelen ocultar al usuario.</p>
+        <p>Sin embargo, Briar Mailbox cambia esa limitación. Esta aplicación complementaria permite dejar un dispositivo adicional conectado, que recibe los mensajes cifrados mientras el principal está desconectado. Después, este los recupera cuando vuelve a conectarse.</p>
+        <p>La entrega diferida existe, por tanto, pero requiere preparar y mantener ese buzón.</p>
+
+        <h4>Plataformas y situación del proyecto</h4>
+        <p>En móviles, Briar está disponible para Android, no para iOS. El proyecto también publica Briar Desktop para Linux, Windows y macOS, todavía en beta y con diferencias respecto a Android. La página de descarga mantiene la versión 0.6.5-beta, pero una incidencia del proyecto señala una fecha de caducidad ya superada para esa versión; conviene comprobar su estado antes de depender de ella. Fuentes: descarga oficial e incidencia del proyecto.</p>
+        <p>Además, hay una novedad importante para una comparativa de 2026: el 9 de julio el equipo anunció que continuaba en modo de mantenimiento, centrado en actualizaciones esenciales de seguridad y correcciones de errores.</p>
+        <p>En ese comunicado reconoce dificultades como consumo de batería, funcionamiento poco fiable en segundo plano y una experiencia complicada en determinadas tareas. El proyecto sigue activo, aunque actualmente prioriza el mantenimiento sobre el desarrollo de nuevas funciones.</p>
+        <p class="post-conclusion"><strong>Mi conclusión:</strong> Briar aporta posibilidades que las aplicaciones convencionales no ofrecen. Puede ser especialmente útil cuando la conectividad o la dependencia de servidores centrales son el problema. Pero requiere preparación, pruebas con tus contactos y una evaluación realista del dispositivo, la red y el estado del proyecto.</p>
+
+        <h2>5. ¿Dónde está registrada cada organización y por qué importa?</h2>
+        <p>La jurisdicción influye en qué autoridades pueden exigir información, mediante qué procedimientos y qué derechos tienen los usuarios. Pero no depende únicamente del domicilio social: también importan las filiales, los proveedores de infraestructura y quién posee o controla los datos.</p>
+        <p>Por ejemplo, la CLOUD Act estadounidense permite exigir, mediante los procedimientos legales aplicables, datos bajo la posesión, custodia o control de proveedores sujetos a la jurisdicción de Estados Unidos, aunque se almacenen fuera del país. No se limita simplemente a empresas constituidas allí ni proporciona por sí misma las claves para descifrar conversaciones. Fuente: Departamento de Justicia de Estados Unidos.</p>
+        <p>Estas son algunas distinciones relevantes:</p>
+        <ul>
+          <li><strong>WhatsApp:</strong> para los usuarios de la UE, el responsable es WhatsApp Ireland Limited, con sede en Irlanda, sujeta al RGPD y supervisada por la DPC irlandesa. Pertenece al grupo estadounidense Meta. La entidad responsable europea y la matriz no son lo mismo. Fuente: política europea de WhatsApp.</li>
+          <li><strong>Telegram:</strong> su política de privacidad identifica a Telegram Messenger Inc. como responsable del tratamiento. Por otra parte, Telegram Group Inc. figura registrada en las Islas Vírgenes Británicas. Conviene distinguir las entidades de su estructura societaria del responsable concreto de los datos, en lugar de atribuir todas las funciones a una única empresa. Fuentes: política de privacidad y registro LEI.</li>
+          <li><strong>Signal:</strong> Signal Messenger LLC desarrolla el servicio bajo Signal Technology Foundation, una fundación estadounidense sin ánimo de lucro. Esa condición no la exime de la legislación estadounidense; su principal protección frente a solicitudes de información es limitar los datos disponibles para entregar. Fuente: Signal Foundation.</li>
+          <li><strong>SimpleX:</strong> SimpleX Chat Ltd está registrada en Reino Unido y declara que considera las solicitudes de información conforme a la legislación británica. Fuente: informe de transparencia.</li>
+          <li><strong>Session:</strong> Session Technology Foundation es una fundación suiza que contribuye al desarrollo y mantenimiento del ecosistema. Su jurisdicción no debe confundirse con la de todos los operadores de la red descentralizada. Fuente: sitio oficial de la fundación.</li>
+          <li><strong>Briar:</strong> su documentación describe un proyecto con colaboradores distribuidos y una junta de gobierno. Ha recibido financiación de organizaciones como Open Technology Fund, NLnet y el programa europeo Next Generation Internet. Ser código abierto no lo sitúa fuera del alcance de la ley ni permite deducir, por sí solo, que carezca de estructura jurídica. Fuente: equipo, gobernanza y financiación.</li>
+        </ul>
+
+        <h2>6. Lo que el cifrado no resuelve por sí solo</h2>
+
+        <h3>6.1. Inteligencia artificial: dentro y fuera de la aplicación</h3>
+        <p>La inteligencia artificial introduce otra pregunta: ¿quién procesa el contenido que compartes con ella y con qué garantías? No todas las funciones de IA funcionan igual, aunque aparezcan dentro de una misma aplicación.</p>
+        <p>En las interacciones ordinarias con Meta AI, Meta recibe las consultas, el contenido que se comparte con el asistente y las valoraciones sobre sus respuestas. Eso no le da acceso automático al resto de tus conversaciones personales. La documentación de WhatsApp distingue los mensajes que mencionan al asistente o se comparten expresamente con él de los demás mensajes del chat.</p>
+        <p>Otras funciones utilizan Private Processing, una arquitectura de procesamiento remoto en entornos de ejecución protegidos. Según Meta, está diseñada para que ni WhatsApp ni la propia empresa puedan acceder al contenido procesado. No es simplemente procesamiento local en tu teléfono: utiliza servidores y garantías técnicas diferentes de las de una conversación entre personas. Fuente: explicación técnica de Meta.</p>
+        <p>WhatsApp también ha anunciado chats de incógnito con Meta AI basados en Private Processing. Por tanto, conviene identificar qué modalidad estás utilizando, en lugar de atribuir las mismas condiciones a cualquier interacción con el asistente.</p>
+        <p>El riesgo también existe fuera de WhatsApp. Si utilizas una herramienta que envía el audio o texto de una conversación a servidores externos para traducirlo, transcribirlo o resumirlo, introduces otro proveedor en el tratamiento del contenido. Eso no rompe necesariamente el cifrado de la aplicación: comparte el contenido por otra vía.</p>
+        <p>Antes de utilizar estas funciones, comprueba dónde se procesa la información, qué se conserva, quién puede acceder y si los demás participantes lo conocen. Anunciar cumplimiento del RGPD no equivale a ofrecer procesamiento local o cifrado de extremo a extremo.</p>
+
+        <h3>6.2. Robo de cuentas y dispositivos vinculados</h3>
+        <p>En marzo de 2026, las autoridades neerlandesas alertaron de ataques contra cuentas de Signal y WhatsApp mediante suplantación del soporte y vinculación fraudulenta de dispositivos.</p>
+        <p>No era necesario romper el cifrado. Bastaba con conseguir acceso aprovechando funciones legítimas.</p>
+        <p>Por eso, además de elegir una aplicación:</p>
+        <ul>
+          <li>No compartas códigos de verificación ni el PIN de tu cuenta.</li>
+          <li>Revisa periódicamente los dispositivos vinculados.</li>
+          <li>Comprueba por otro canal las solicitudes sospechosas.</li>
+          <li>Mantén actualizados la aplicación y el sistema operativo.</li>
+          <li>Recuerda que los mensajes temporales no impiden que un destinatario guarde una copia.</li>
+        </ul>
+
+        <h3>6.3. Vulnerabilidades: a veces no hace falta pulsar nada</h3>
+        <p>No todos los ataques empiezan con un engaño al propietario de la cuenta. También existen ataques <em>zero-click</em>, que aprovechan vulnerabilidades sin requerir que la víctima pulse un enlace, comparta un código o abra deliberadamente un archivo.</p>
+        <p>En septiembre de 2026, EL PAÍS recogió casos de personas cuyos contactos recibían peticiones de dinero desde sus propias cuentas de WhatsApp, mientras ellas no veían esos mensajes en el teléfono. El engaño resultaba especialmente convincente: la petición no llegaba desde un número desconocido, sino desde la conversación habitual con un familiar o amigo.</p>
+        <p>INCIBE-CERT había documentado casos similares investigados en Italia, en iPhone con versiones de iOS 16. Las víctimas no habían realizado acciones de vinculación y no aparecían dispositivos desconocidos en la lista de sesiones vinculadas.</p>
+        <p>La investigación forense planteó una posible combinación de dos vulnerabilidades, una de Apple y otra de WhatsApp, corregidas durante 2025. Sin embargo, INCIBE precisó que esa explicación seguía siendo una hipótesis técnica y que WhatsApp no había confirmado públicamente esa cadena como causa de los nuevos casos investigados.</p>
+        <p>Esto no demuestra que se haya roto el cifrado de extremo a extremo. Demuestra que proteger el trayecto de un mensaje no basta si un atacante consigue controlar la aplicación, el dispositivo o una sesión con capacidad para actuar en nombre del usuario.</p>
+        <p>La consecuencia práctica es doble: mantener actualizados tanto el sistema operativo como WhatsApp y verificar por otro canal cualquier petición inesperada de dinero, aunque llegue desde una cuenta conocida. Revisar los dispositivos vinculados sigue siendo útil, pero una lista sin sesiones extrañas no descarta por sí sola un compromiso.</p>
+        <p>Si alguien ha transferido dinero, conviene contactar inmediatamente con el banco, conservar las pruebas y denunciar. El titular de la cuenta debe avisar a sus contactos por un canal distinto del que podría estar comprometido.</p>
+
+        <h2>7. Entonces, ¿cuál elegir?</h2>
+        <p>Depende de qué necesitas proteger y frente a quién.</p>
+        <ul class="post-choices">
+          <li><strong>Si te preocupa la recopilación de datos por parte del proveedor:</strong> Signal ofrece una alternativa práctica a WhatsApp, sin modelo publicitario y con mayor minimización de datos.</li>
+          <li><strong>Si te preocupa vincular tus conversaciones a una identidad:</strong> SimpleX evita un identificador global; Session permite registrarse sin teléfono y añade enrutamiento cebolla a los mensajes. Sus protecciones y limitaciones no son idénticas.</li>
+          <li><strong>Si te preocupa la vigilancia dirigida o la censura:</strong> no basta con escoger una aplicación. Importan el dispositivo, la red y los procedimientos de comunicación. Briar aporta opciones de conexión directa y local, pero requiere preparación y tener presente su estado de mantenimiento.</li>
+          <li><strong>Si te preocupa alguien con acceso a tu móvil:</strong> prioriza el bloqueo del dispositivo y de la aplicación, las notificaciones, las sesiones vinculadas y la conservación del historial. Cambiar de mensajería, por sí solo, no resuelve ese riesgo.</li>
+          <li><strong>Si necesitas canales, bots y comunidades:</strong> Telegram destaca por esas funciones, pero sus chats ordinarios no ofrecen la confidencialidad frente al proveedor de una conversación E2EE.</li>
+          <li><strong>Si tus contactos solo utilizan WhatsApp:</strong> puedes mantenerlo, revisar las copias, las funciones opcionales y los dispositivos vinculados, y trasladar gradualmente otras conversaciones.</li>
+        </ul>
+        <p>No hace falta convertir la elección en una declaración de lealtad a una aplicación. Tampoco hace falta migrar a todo tu círculo de golpe.</p>
+        <p>El cifrado importa, pero la privacidad depende también de los datos que se generan alrededor, de dónde quedan las copias y de quién participa en la conversación. Elegir mejor empieza por entender esas diferencias, no por buscar una promesa de seguridad absoluta.</p>
+      </div>
+
+      <footer class="post-footer">
+        <p>Publicado también en
+          <a href="https://medium.com/@iamLudok/whatsapp-y-sus-alternativas-qu%C3%A9-protege-el-cifrado-y-qu%C3%A9-dice-la-letra-peque%C3%B1a-a765fd22eea8" target="_blank" rel="noopener">Medium</a>.
+        </p>
+        <a class="post-back post-back--footer" href="/#writing">&larr; cd ../artículos</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-prompt">$</span>
+    <span>Luken Iriondo Bilbao</span>
+    <span class="footer-sep">//</span>
+    <span>iamLudok</span>
+  </footer>
+</body>
+</html>
