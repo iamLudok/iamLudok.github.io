@@ -13,7 +13,7 @@
   const fab      = document.getElementById('terminal-btn');
   if (!overlay || !input) return;
 
-  const SECTIONS = ['me', 'projects', 'challenges', 'experience', 'links'];
+  const SECTIONS = ['me', 'projects', 'challenges', 'experience', 'writing', 'links'];
   const history  = [];
   let histIndex  = -1;
 
@@ -64,6 +64,14 @@
     })).filter(e => e.title);
   }
 
+  function readPosts() {
+    return [...document.querySelectorAll('#writing .post-card')].map(a => ({
+      title: a.querySelector('.post-card-title')?.textContent.trim() || '',
+      date:  a.querySelector('time')?.getAttribute('datetime') || '',
+      href:  a.getAttribute('href') || '',
+    })).filter(p => p.title);
+  }
+
   function readLinks() {
     return [...document.querySelectorAll('.social-card')].map(a => ({
       name: a.querySelector('.social-name')?.textContent.trim() || '',
@@ -82,6 +90,7 @@
         ['projects',        'list projects'],
         ['skills',          'tech I work with'],
         ['experience',      'studies & work'],
+        ['writing',         'list articles'],
         ['ctf',             'visitor challenge status'],
         ['links',           'where to find me'],
         ['cd <section>',    'go to ' + SECTIONS.join(' | ')],
@@ -143,6 +152,18 @@
       });
       line('');
       line('hints live in the challenges tab. happy hunting.', 'term-dim');
+    },
+
+    writing() {
+      const list = readPosts();
+      if (!list.length) { line('nothing published yet.', 'term-error'); return; }
+      line('articles:', 'term-accent');
+      list.forEach(p => {
+        line(`  ${p.date}  ${p.title}`);
+        line(`              ${location.origin}${p.href}`, 'term-dim');
+      });
+      line('');
+      line("run 'cd writing' to open the section.", 'term-dim');
     },
 
     links() {
@@ -231,7 +252,7 @@
     exit() { closeTerminal(); },
   };
 
-  const ALIASES = { ls: 'projects', man: 'help', '?': 'help', quit: 'exit', contact: 'links', cv: 'experience' };
+  const ALIASES = { ls: 'projects', man: 'help', '?': 'help', quit: 'exit', contact: 'links', cv: 'experience', blog: 'writing' };
 
   /* ---- parser ---- */
   function run(raw) {
